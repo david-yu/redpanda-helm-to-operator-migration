@@ -1,0 +1,30 @@
+image:
+  tag: v26.1.1
+
+statefulset:
+  replicas: 3
+  initContainers:
+    setDataDirOwnership:
+      enabled: true
+
+resources:
+  cpu:
+    cores: 1
+  memory:
+    container:
+      max: 2Gi
+
+auth:
+  sasl:
+    enabled: true
+    bootstrapUser:
+      name: admin
+      mechanism: SCRAM-SHA-512
+    secretRef: redpanda-superusers
+    users: []
+
+tls:
+  enabled: false
+
+external:
+  domain: customredpandadomain.local
